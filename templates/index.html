@@ -10,7 +10,7 @@
     <div class="container">
         <div class="header">
             <h1>📝 My Todo List</h1>
-            <p class="subtitle">{{ todos|length }} tasks</p>
+            <p class="subtitle"><span id="task-count">{{ todos|length }}</span> tasks</p>
         </div>
 
         <div class="filter-section">
@@ -69,18 +69,28 @@
         function filterTodos(filter) {
             const todos = document.querySelectorAll('.todo-item');
             const filterBtns = document.querySelectorAll('.filter-btn');
+            const taskCount = document.getElementById('task-count');
 
             filterBtns.forEach(btn => btn.classList.remove('active'));
             event.target.classList.add('active');
 
+            let visibleCount = 0;
             todos.forEach(todo => {
                 const isCompleted = todo.classList.contains('completed');
                 if (filter === 'all') {
                     todo.style.display = 'flex';
+                    visibleCount++;
                 } else if (filter === 'incomplete') {
-                    todo.style.display = isCompleted ? 'none' : 'flex';
+                    if (!isCompleted) {
+                        todo.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        todo.style.display = 'none';
+                    }
                 }
             });
+
+            taskCount.textContent = visibleCount;
         }
     </script>
 </body>
