@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 My Todo List</h1>
+            <p class="subtitle">{{ todos|length }} tasks</p>
+        </div>
+
+        <form action="{{ url_for('add_todo') }}" method="POST" class="add-todo-form">
+            <input
+                type="text"
+                name="title"
+                placeholder="Add a new todo..."
+                class="todo-input"
+                autocomplete="off"
+                required
+            >
+            <button type="submit" class="btn-add">Add</button>
+        </form>
+
+        <div class="todos-list">
+            {% if todos %}
+                {% for todo_id, todo in todos.items() %}
+                    <div class="todo-item {% if todo.completed %}completed{% endif %}">
+                        <form action="{{ url_for('toggle_todo', todo_id=todo_id) }}" method="POST" class="toggle-form">
+                            <input
+                                type="checkbox"
+                                class="todo-checkbox"
+                                {% if todo.completed %}checked{% endif %}
+                                onchange="this.form.submit()"
+                            >
+                        </form>
+
+                        <span class="todo-title">{{ todo.title }}</span>
+
+                        <form action="{{ url_for('delete_todo', todo_id=todo_id) }}" method="POST" class="delete-form">
+                            <button type="submit" class="btn-delete">Delete</button>
+                        </form>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <p>No todos yet. Add one to get started! 🎯</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

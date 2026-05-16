@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /root/claude_project)",
+      "Bash(mv /root/myapp /root/myproject /root/todo-app /root/claude_project/)"
+    ]
+  }
+}
