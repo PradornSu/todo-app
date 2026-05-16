@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "todo-app": {
+      "type": "stdio",
+      "command": "bash",
+      "args": ["/root/claude_project/todo-app/run_mcp.sh"]
+    }
+  }
+}
