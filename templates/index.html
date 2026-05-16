@@ -13,6 +13,11 @@
             <p class="subtitle">{{ todos|length }} tasks</p>
         </div>
 
+        <div class="filter-section">
+            <button class="filter-btn active" onclick="filterTodos('all')">All</button>
+            <button class="filter-btn" onclick="filterTodos('incomplete')">Incomplete</button>
+        </div>
+
         <form action="{{ url_for('add_todo') }}" method="POST" class="add-todo-form">
             <input
                 type="text"
@@ -59,5 +64,24 @@
             {% endif %}
         </div>
     </div>
+
+    <script>
+        function filterTodos(filter) {
+            const todos = document.querySelectorAll('.todo-item');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            filterBtns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            todos.forEach(todo => {
+                const isCompleted = todo.classList.contains('completed');
+                if (filter === 'all') {
+                    todo.style.display = 'flex';
+                } else if (filter === 'incomplete') {
+                    todo.style.display = isCompleted ? 'none' : 'flex';
+                }
+            });
+        }
+    </script>
 </body>
 </html>
