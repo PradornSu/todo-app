@@ -13,12 +13,14 @@ def index():
 def add_todo():
     global next_id
     title = request.form.get('title', '').strip()
+    priority = request.form.get('priority', 'medium')
     if not title:
         return redirect(url_for('index'))
 
     todos.append({
         'id': next_id,
         'title': title,
+        'priority': priority,
         'completed': False
     })
     next_id += 1

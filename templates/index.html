@@ -22,13 +22,20 @@
                 autocomplete="off"
                 required
             >
+            <select name="priority" class="priority-select">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+            </select>
             <button type="submit" class="btn-add">Add</button>
         </form>
 
         <div class="todos-list">
             {% if todos %}
                 {% for todo in todos %}
-                    <div class="todo-item {% if todo.completed %}completed{% endif %}">
+                    <div class="todo-item {% if todo.completed %}completed{% endif %} priority-{{ todo.priority }}">
+                        <div class="priority-badge priority-{{ todo.priority }}">{{ todo.priority.upper() }}</div>
+
                         <form action="{{ url_for('toggle_todo', todo_id=todo.id) }}" method="POST" class="toggle-form">
                             <input
                                 type="checkbox"

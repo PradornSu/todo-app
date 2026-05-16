@@ -59,6 +59,21 @@ body {
     border-color: #667eea;
 }
 
+.priority-select {
+    padding: 12px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.priority-select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
 .btn-add {
     padding: 12px 24px;
     background: #667eea;
@@ -96,15 +111,63 @@ body {
     transition: all 0.3s;
 }
 
+.todo-item.priority-high {
+    border-left-color: #ff6b6b;
+    background: #fff5f5;
+}
+
+.todo-item.priority-medium {
+    border-left-color: #ffa94d;
+    background: #fffbf0;
+}
+
+.todo-item.priority-low {
+    border-left-color: #51cf66;
+    background: #f1fce4;
+}
+
 .todo-item.completed {
+    opacity: 0.6;
+}
+
+.todo-item.completed.priority-high {
     background: #f0f0f0;
-    border-left-color: #4caf50;
-    opacity: 0.7;
+}
+
+.todo-item.completed.priority-medium {
+    background: #f0f0f0;
+}
+
+.todo-item.completed.priority-low {
+    background: #f0f0f0;
 }
 
 .todo-item:hover {
-    background: #f5f5f5;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.priority-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: white;
+    min-width: 50px;
+    text-align: center;
+}
+
+.priority-badge.priority-high {
+    background: #ff6b6b;
+}
+
+.priority-badge.priority-medium {
+    background: #ffa94d;
+}
+
+.priority-badge.priority-low {
+    background: #51cf66;
 }
 
 .todo-checkbox {
