@@ -1,9 +1,9 @@
-from flask import Flask, render_template, request, redirect, url_for, jsonify
-import uuid
+from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
-todos = {}
+todos = []
+next_id = 0
 
 @app.route('/')
 def index():
@@ -11,28 +11,31 @@ def index():
 
 @app.route('/add', methods=['POST'])
 def add_todo():
+    global next_id
     title = request.form.get('title', '').strip()
     if not title:
         return redirect(url_for('index'))
 
-    todo_id = str(uuid.uuid4())
-    todos[todo_id] = {
-        'id': todo_id,
+    todos.append({
+        'id': next_id,
         'title': title,
         'completed': False
-    }
+    })
+    next_id += 1
     return redirect(url_for('index'))
 
-@app.route('/toggle/<todo_id>', methods=['POST'])
+@app.route('/toggle/<int:todo_id>', methods=['POST'])
 def toggle_todo(todo_id):
-    if todo_id in todos:
-        todos[todo_id]['completed'] = not todos[todo_id]['completed']
+    for todo in todos:
+        if todo['id'] == todo_id:
+            todo['completed'] = not todo['completed']
+            break
     return redirect(url_for('index'))
 
-@app.route('/delete/<todo_id>', methods=['POST'])
+@app.route('/delete/<int:todo_id>', methods=['POST'])
 def delete_todo(todo_id):
-    if todo_id in todos:
-        del todos[todo_id]
+    global todos
+    todos = [todo for todo in todos if todo['id'] != todo_id]
     return redirect(url_for('index'))
 
 if __name__ == '__main__':

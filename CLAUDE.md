@@ -20,11 +20,17 @@ This is a simple Flask web application for managing a todo list. The app stores 
 - `requirements.txt` - Python dependencies (Flask, Werkzeug)
 
 **How It Works:**
-1. Flask stores all todos in a module-level `todos` dictionary
-2. Each todo has: `id` (UUID), `title`, `completed` (boolean)
+1. Flask stores all todos in a module-level `todos` list
+2. Each todo has: `id` (integer, auto-increment), `title`, `completed` (boolean)
 3. Routes handle GET (display), POST (add/toggle/delete)
 4. HTML forms submit to respective endpoints which redirect back to `/`
 5. CSS includes mobile-responsive design and smooth transitions
+
+**Routes:**
+- `GET /` - Display all todos
+- `POST /add` - Add a new todo (form data: title)
+- `POST /toggle/<id>` - Toggle todo completion status
+- `POST /delete/<id>` - Delete a todo
 
 ## Running the App
 
