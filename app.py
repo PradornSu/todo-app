@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, jsonify
 
 app = Flask(__name__)
 
@@ -8,6 +8,10 @@ next_id = 0
 @app.route('/')
 def index():
     return render_template('index.html', todos=todos)
+
+@app.route('/api/todos')
+def get_todos():
+    return jsonify(todos)
 
 @app.route('/add', methods=['POST'])
 def add_todo():
